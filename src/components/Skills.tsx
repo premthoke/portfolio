@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Cpu } from 'lucide-react'
 import { SKILL_CARDS, SKILL_CATEGORIES, type SkillCategory } from '../data/portfolio'
 
 export default function Skills() {
@@ -11,25 +10,23 @@ export default function Skills() {
       : SKILL_CARDS.filter((card) => card.category === activeCategory)
 
   return (
-    <section id="skills" className="spatial-section">
-      <div className="spatial-container">
+    <section id="skills" className="dossier-section">
+      <div className="dossier-container">
         <div className="reveal-block">
-          <span className="section-pill">
-            <Cpu size={12} /> Tech Stack
-          </span>
-          <h2 className="section-heading">Tools, Frameworks &amp; CS Core.</h2>
-          <p className="section-lead">
-            Filter by layer to inspect the technologies and computer science foundations I build with.
+          <div className="section-eyebrow">03 / PREM THOKE</div>
+          <h2 className="section-heading">MY TECH STACK.</h2>
+          <p className="section-sub">
+            Languages, frameworks, cloud platforms, and core computer science fundamentals I build with.
           </p>
         </div>
 
-        {/* Interactive Filter Pills */}
+        {/* Interactive Filter Group */}
         <div
           role="group"
           aria-label="Filter skills by category"
           className="reveal-block"
           style={{
-            marginTop: '1.75rem',
+            marginTop: '1.85rem',
             display: 'flex',
             flexWrap: 'wrap',
             gap: '0.5rem',
@@ -45,15 +42,14 @@ export default function Skills() {
                 onClick={() => setActiveCategory(category)}
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  padding: '0.5rem 0.95rem',
-                  borderRadius: '999px',
+                  fontSize: '0.7rem',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  padding: '0.5rem 0.9rem',
                   border: pressed
-                    ? '1px solid rgba(34,211,238,0.65)'
-                    : '1px solid var(--border-subtle)',
-                  background: pressed
-                    ? 'linear-gradient(135deg, rgba(99,102,241,0.42), rgba(34,211,238,0.22))'
-                    : 'var(--bg-glass)',
+                    ? '1px solid var(--accent-crimson)'
+                    : '1px solid var(--border-hairline)',
+                  background: pressed ? 'var(--accent-crimson-deep)' : 'var(--bg-card)',
                   color: pressed ? '#ffffff' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
@@ -65,7 +61,7 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Cards */}
+        {/* Skill Cards Grid */}
         <div
           style={{
             marginTop: '1.75rem',
@@ -77,7 +73,7 @@ export default function Skills() {
           {visibleCards.map((card) => (
             <article
               key={card.index}
-              className="glass-panel"
+              className="dossier-card"
               style={{
                 padding: '1.4rem 1.45rem',
                 display: 'flex',
@@ -90,30 +86,30 @@ export default function Skills() {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  borderBottom: '1px solid var(--border-subtle)',
+                  borderBottom: '1px solid var(--border-hairline)',
                   paddingBottom: '0.65rem',
                 }}
               >
                 <span
-                  className="font-mono-code"
-                  style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--cyan)' }}
-                >
-                  {card.category}
-                </span>
-                <span
-                  className="font-mono-code"
-                  style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}
+                  className="font-mono-label"
+                  style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--accent-crimson)' }}
                 >
                   {card.index}
+                </span>
+                <span
+                  className="font-mono-label"
+                  style={{ fontSize: '0.66rem', color: 'var(--accent-ice)' }}
+                >
+                  {card.category}
                 </span>
               </div>
 
               <div>
                 <h3
-                  className="font-display"
+                  className="font-slab"
                   style={{
                     margin: 0,
-                    fontSize: '1.12rem',
+                    fontSize: '1.1rem',
                     fontWeight: 700,
                     color: 'var(--text-primary)',
                   }}
@@ -134,7 +130,7 @@ export default function Skills() {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginTop: 'auto' }}>
                 {card.items.map((item) => (
-                  <span key={item} className="tech-pill">
+                  <span key={item} className="tag-chip">
                     {item}
                   </span>
                 ))}

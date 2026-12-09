@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Command, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { NAV_ITEMS } from '../data/portfolio'
 
-interface NavbarProps {
-  onOpenCommand: () => void
-}
-
-export default function Navbar({ onOpenCommand }: NavbarProps) {
+export default function Navbar() {
   const [activeId, setActiveId] = useState<string>('home')
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -48,14 +44,13 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
           position: 'sticky',
           top: 0,
           zIndex: 60,
-          backgroundColor: 'rgba(7, 8, 13, 0.84)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          borderBottom: '1px solid var(--border-subtle)',
+          backgroundColor: 'rgba(23, 19, 19, 0.94)',
+          backdropFilter: 'blur(12px)',
+          borderBottom: '1px solid var(--border-hairline)',
         }}
       >
         <div
-          className="spatial-container"
+          className="dossier-container"
           style={{
             height: '68px',
             display: 'flex',
@@ -70,7 +65,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.6rem',
+              gap: '0.65rem',
               textDecoration: 'none',
               color: 'var(--text-primary)',
               flexShrink: 0,
@@ -78,40 +73,36 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
           >
             <span
               style={{
-                width: 32,
-                height: 32,
-                borderRadius: '10px',
+                width: 30,
+                height: 30,
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'linear-gradient(135deg, rgba(99,102,241,0.28), rgba(34,211,238,0.18))',
-                border: '1px solid rgba(129,140,248,0.45)',
+                border: '1px solid var(--border-strong)',
+                background: 'var(--bg-card)',
                 fontFamily: 'var(--font-display)',
-                fontWeight: 800,
-                fontSize: '0.82rem',
+                fontWeight: 700,
+                fontSize: '0.8rem',
+                letterSpacing: '0.04em',
               }}
             >
-              P<span style={{ color: 'var(--cyan)' }}>T</span>
+              P<span style={{ color: 'var(--accent-crimson)' }}>T</span>
             </span>
             <span
               className="font-display"
-              style={{ fontWeight: 700, fontSize: '1.02rem', whiteSpace: 'nowrap' }}
+              style={{
+                fontWeight: 700,
+                fontSize: '0.96rem',
+                letterSpacing: '0.06em',
+                whiteSpace: 'nowrap',
+              }}
             >
-              prem<span style={{ color: 'var(--cyan)' }}>.</span>dev
+              PREM THOKE<span style={{ color: 'var(--accent-crimson)' }}>.</span>
             </span>
           </a>
 
-          {/* Desktop Nav Pill */}
-          <nav
-            aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-1"
-            style={{
-              padding: '0.3rem 0.4rem',
-              borderRadius: '999px',
-              background: 'rgba(16, 20, 32, 0.7)',
-              border: '1px solid var(--border-subtle)',
-            }}
-          >
+          {/* Desktop Nav */}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id
               return (
@@ -119,49 +110,51 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                   key={item.id}
                   href={item.href}
                   style={{
-                    padding: '0.38rem 0.8rem',
-                    borderRadius: '999px',
+                    position: 'relative',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    paddingBlock: '0.35rem',
                     textDecoration: 'none',
-                    fontSize: '0.8rem',
-                    fontWeight: isActive ? 600 : 500,
-                    color: isActive ? '#ffffff' : 'var(--text-muted)',
-                    background: isActive
-                      ? 'linear-gradient(135deg, rgba(99,102,241,0.32), rgba(34,211,238,0.22))'
-                      : 'transparent',
-                    border: isActive ? '1px solid rgba(129,140,248,0.45)' : '1px solid transparent',
-                    transition: 'all 0.2s ease',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.72rem',
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
+                    transition: 'color 0.2s ease',
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {item.label}
+                  <span style={{ color: isActive ? 'var(--accent-crimson)' : 'var(--accent-ice)' }}>
+                    {item.num}
+                  </span>
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        right: 0,
+                        bottom: -2,
+                        height: 2,
+                        background: 'var(--accent-crimson)',
+                      }}
+                    />
+                  )}
                 </a>
               )
             })}
           </nav>
 
-          {/* Actions: ⌘K + Let's Talk + Mobile Menu */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <button
-              type="button"
-              onClick={onOpenCommand}
-              aria-label="Open command palette"
-              className="btn-glass hidden md:inline-flex font-mono-code"
-              style={{
-                padding: '0.46rem 0.78rem',
-                borderRadius: '10px',
-                fontSize: '0.74rem',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              <Command size={13} color="var(--cyan)" /> K
-            </button>
-
+          {/* Desktop CTA + Mobile Toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <a
               href="#contact"
-              className="btn-spatial hidden sm:inline-flex"
-              style={{ padding: '0.52rem 1rem', borderRadius: '10px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+              className="btn-outline hidden sm:inline-flex"
+              style={{ padding: '0.52rem 0.95rem', fontSize: '0.7rem', whiteSpace: 'nowrap' }}
             >
-              Let&apos;s talk <ArrowUpRight size={14} />
+              Let&apos;s talk <ArrowUpRight size={13} />
             </a>
 
             <button
@@ -174,9 +167,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
               style={{
                 width: 40,
                 height: 40,
-                borderRadius: '10px',
-                background: 'rgba(16, 20, 32, 0.85)',
-                border: '1px solid var(--border-subtle)',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border-strong)',
                 color: 'var(--text-primary)',
                 cursor: 'pointer',
               }}
@@ -187,7 +179,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
         </div>
       </header>
 
-      {/* Solid opaque mobile drawer rendered outside <header> */}
+      {/* Solid opaque mobile drawer rendered outside <header> so backdrop-filter does not clip fixed height */}
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
@@ -198,8 +190,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             right: 0,
             bottom: 0,
             zIndex: 59,
-            backgroundColor: '#07080d',
-            borderTop: '1px solid var(--border-subtle)',
+            backgroundColor: '#171313',
+            borderTop: '1px solid var(--border-hairline)',
             padding: '1.5rem 1.5rem 2.25rem',
             display: 'flex',
             flexDirection: 'column',
@@ -207,7 +199,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             overflowY: 'auto',
           }}
         >
-          <nav aria-label="Mobile navigation" style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <nav aria-label="Mobile navigation" style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id
               return (
@@ -219,42 +211,44 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '0.9rem 1rem',
-                    borderRadius: '12px',
+                    padding: '0.9rem 0.75rem',
+                    borderBottom: '1px solid var(--border-hairline)',
                     textDecoration: 'none',
                     color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                    background: isActive ? 'rgba(99, 102, 241, 0.16)' : 'transparent',
-                    border: isActive ? '1px solid rgba(129,140,248,0.35)' : '1px solid transparent',
+                    backgroundColor: isActive ? 'rgba(224,72,86,0.12)' : 'transparent',
                   }}
                 >
-                  <span className="font-display" style={{ fontSize: '1.15rem', fontWeight: 700 }}>
-                    {item.label}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.9rem' }}>
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.78rem',
+                        color: 'var(--accent-crimson)',
+                      }}
+                    >
+                      {item.num}
+                    </span>
+                    <span
+                      className="font-condensed"
+                      style={{ fontSize: '1.3rem', fontWeight: 700, textTransform: 'uppercase' }}
+                    >
+                      {item.label}
+                    </span>
                   </span>
-                  <ArrowUpRight size={16} color="var(--cyan)" />
+                  <ArrowUpRight size={16} color="var(--accent-ice)" />
                 </a>
               )
             })}
           </nav>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingTop: '1.5rem' }}>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false)
-                onOpenCommand()
-              }}
-              className="btn-glass"
-              style={{ width: '100%' }}
-            >
-              <Command size={15} color="var(--cyan)" /> Quick Command Palette
-            </button>
+          <div style={{ paddingTop: '1.5rem' }}>
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="btn-spatial"
+              className="btn-crimson"
               style={{ width: '100%' }}
             >
-              Let&apos;s talk <ArrowUpRight size={15} />
+              Let&apos;s talk <ArrowUpRight size={14} />
             </a>
           </div>
         </div>

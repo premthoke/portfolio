@@ -1,46 +1,42 @@
-import { Cloud, Code2, Cpu, Network } from 'lucide-react'
+import { Cloud, Code2, Cpu } from 'lucide-react'
 
 const STACK_NODES = [
   {
-    index: '01 · CLIENT LAYER',
-    title: 'Application Interface',
+    index: '01 / INTERFACE',
+    title: 'APPLICATION',
     detail: 'React, Vite, Android XML, Zoho SalesIQ',
     Icon: Code2,
   },
   {
-    index: '02 · INTELLIGENCE & API',
-    title: 'Backend & AI Orchestration',
+    index: '02 / INTELLIGENCE',
+    title: 'API & AI LAYER',
     detail: 'Spring Boot, Node.js, OpenRouter, Sightengine',
     Icon: Cpu,
   },
   {
-    index: '03 · INFRASTRUCTURE',
-    title: 'Cloud, Data & Ledger',
-    detail: 'MySQL, MongoDB, Oracle OCI, Solidity SHA-256',
+    index: '03 / PERSISTENCE',
+    title: 'CLOUD & LEDGER',
+    detail: 'MySQL, MongoDB, OCI, Solidity SHA-256',
     Icon: Cloud,
   },
 ]
 
 export default function Systems() {
   return (
-    <section aria-labelledby="systems-heading" className="spatial-section">
-      <div className="spatial-container">
-        <div className="systems-spatial-grid reveal-block">
+    <section aria-labelledby="systems-heading" className="dossier-section">
+      <div className="dossier-container">
+        <div className="systems-grid reveal-block">
           {/* Left Narrative */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-            <div>
-              <span className="section-pill">
-                <Network size={12} /> System Architecture
-              </span>
-              <h2 id="systems-heading" className="section-heading">
-                End-to-End Engineering.
-              </h2>
-            </div>
+            <div className="section-eyebrow">05 / SYSTEMS &amp; ARCHITECTURE</div>
+            <h2 id="systems-heading" className="section-heading">
+              BEYOND APPLICATIONS.
+            </h2>
 
             <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-              Beyond UI polish, I design the full data path: clean RESTful API contracts, relational
-              and document schemas, cloud hosting pipelines, and cryptographic verification workflows
-              that keep systems fast and verifiable.
+              Great software doesn&apos;t stop at the UI. I design backend contracts, database
+              schemas, cloud deployments, and verification workflows so applications remain
+              dependable from the browser or mobile client down to persistence.
             </p>
 
             <div
@@ -48,22 +44,25 @@ export default function Systems() {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
                 gap: '0.85rem',
-                marginTop: '0.25rem',
+                marginTop: '0.35rem',
               }}
             >
-              <div className="glass-panel" style={{ padding: '1rem 1.15rem' }}>
-                <div className="font-mono-code" style={{ fontSize: '0.7rem', color: 'var(--cyan)' }}>
-                  CLOUD &amp; DEPLOYMENT
+              <div className="dossier-card" style={{ padding: '1rem 1.15rem' }}>
+                <div
+                  className="font-mono-label"
+                  style={{ fontSize: '0.66rem', color: 'var(--accent-crimson)' }}
+                >
+                  PLATFORMS &amp; TOOLS
                 </div>
                 <div style={{ marginTop: '0.4rem', fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>
-                  Oracle Cloud (OCI), Vercel, Render, Firebase, Solidity
+                  Oracle Cloud (OCI), Vercel, Render, Zoho CRM, Firebase, Solidity
                 </div>
               </div>
 
-              <div className="glass-panel" style={{ padding: '1rem 1.15rem' }}>
+              <div className="dossier-card" style={{ padding: '1rem 1.15rem' }}>
                 <div
-                  className="font-mono-code"
-                  style={{ fontSize: '0.7rem', color: 'var(--indigo-bright)' }}
+                  className="font-mono-label"
+                  style={{ fontSize: '0.66rem', color: 'var(--accent-ice)' }}
                 >
                   CURRENT FOCUS
                 </div>
@@ -76,14 +75,14 @@ export default function Systems() {
 
           {/* Right Connected Architecture Diagram */}
           <div
-            className="glass-panel"
+            className="dossier-card"
             style={{
               padding: '1.45rem',
               display: 'flex',
               flexDirection: 'column',
-              gap: '1.1rem',
+              gap: '1.15rem',
               background:
-                'radial-gradient(circle at 85% 15%, rgba(34,211,238,0.12), rgba(16,20,32,0.85) 65%)',
+                'linear-gradient(180deg, rgba(35,29,29,0.96) 0%, rgba(23,19,19,0.98) 100%)',
             }}
           >
             <div
@@ -91,66 +90,68 @@ export default function Systems() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderBottom: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid var(--border-hairline)',
                 paddingBottom: '0.75rem',
               }}
             >
-              <span className="font-mono-code" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-                SYSTEM PIPELINE
+              <span
+                className="font-mono-label"
+                style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}
+              >
+                APPLICATION / INFRASTRUCTURE
               </span>
               <span
-                className="font-mono-code"
+                className="font-mono-label"
                 style={{
-                  fontSize: '0.68rem',
-                  color: '#10b981',
-                  padding: '0.22rem 0.6rem',
-                  borderRadius: '999px',
-                  background: 'rgba(16,185,129,0.12)',
-                  border: '1px solid rgba(16,185,129,0.32)',
+                  fontSize: '0.64rem',
+                  color: 'var(--accent-ice)',
+                  padding: '0.2rem 0.5rem',
+                  border: '1px solid rgba(126,168,200,0.35)',
                 }}
               >
-                ACTIVE ARCHITECTURE
+                CONNECTED
               </span>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {STACK_NODES.map(({ index, title, detail, Icon }, i) => (
-                <div key={index} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <div key={index} style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                   <div
                     style={{
                       display: 'flex',
                       alignItems: 'center',
                       gap: '1rem',
                       padding: '0.95rem 1.05rem',
-                      borderRadius: '14px',
-                      background: 'rgba(248, 250, 252, 0.035)',
-                      border: '1px solid var(--border-subtle)',
+                      background: 'rgba(242, 236, 228, 0.03)',
+                      border: '1px solid var(--border-hairline)',
                     }}
                   >
                     <div
                       style={{
-                        width: 42,
-                        height: 42,
-                        borderRadius: '12px',
+                        width: 40,
+                        height: 40,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        border: '1px solid rgba(129,140,248,0.45)',
-                        background: 'rgba(99,102,241,0.14)',
+                        border: '1px solid rgba(224,72,86,0.4)',
+                        background: 'rgba(224,72,86,0.1)',
                         flexShrink: 0,
                       }}
                     >
-                      <Icon size={19} color="var(--cyan)" />
+                      <Icon size={18} color="var(--accent-crimson)" />
                     </div>
 
                     <div style={{ minWidth: 0 }}>
-                      <div className="font-mono-code" style={{ fontSize: '0.68rem', color: 'var(--cyan)' }}>
+                      <div
+                        className="font-mono-label"
+                        style={{ fontSize: '0.64rem', color: 'var(--accent-ice)' }}
+                      >
                         {index}
                       </div>
                       <div
-                        className="font-display"
+                        className="font-slab"
                         style={{
-                          fontSize: '1.02rem',
+                          fontSize: '1rem',
                           fontWeight: 700,
                           color: 'var(--text-primary)',
                           marginTop: '0.15rem',
@@ -168,11 +169,10 @@ export default function Systems() {
                     <div
                       aria-hidden="true"
                       style={{
-                        width: 2,
-                        height: 14,
+                        width: 1,
+                        height: 16,
                         marginLeft: '1.95rem',
-                        borderRadius: 999,
-                        background: 'linear-gradient(180deg, var(--indigo-bright), var(--cyan))',
+                        background: 'linear-gradient(180deg, var(--accent-crimson), var(--accent-ice))',
                       }}
                     />
                   )}

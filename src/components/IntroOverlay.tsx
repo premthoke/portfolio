@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 interface IntroOverlayProps {
   onDismiss: () => void
@@ -10,7 +10,7 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
   const overlayRef = useRef<HTMLDivElement>(null)
   const bgRef = useRef<HTMLImageElement>(null)
   const metaRef = useRef<HTMLDivElement>(null)
-  const ctaRef = useRef<HTMLDivElement>(null)
+  const ctaRef = useRef<HTMLButtonElement>(null)
   const exitingRef = useRef(false)
 
   const handleClose = useCallback(() => {
@@ -22,8 +22,8 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
     }
     gsap.to(overlayRef.current, {
       yPercent: -100,
-      opacity: 0.94,
-      duration: 0.68,
+      opacity: 0.92,
+      duration: 0.7,
       ease: 'power3.inOut',
       onComplete: onDismiss,
     })
@@ -37,8 +37,8 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
       if (bgRef.current) {
         gsap.fromTo(
           bgRef.current,
-          { scale: 1.14, clipPath: 'inset(6% 3% 6% 3% round 18px)' },
-          { scale: 1.02, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.25, ease: 'power3.out' }
+          { scale: 1.14, clipPath: 'inset(8% 4% 8% 4%)' },
+          { scale: 1.02, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.35, ease: 'power3.out' }
         )
       }
       const charEls = overlayRef.current?.querySelectorAll('.intro-char')
@@ -46,33 +46,33 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
         gsap.fromTo(
           charEls,
           { yPercent: 110, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.68, stagger: 0.03, ease: 'power3.out', delay: 0.16 }
+          { yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.032, ease: 'power3.out', delay: 0.2 }
         )
       }
       if (metaRef.current) {
         gsap.fromTo(
           metaRef.current,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out', delay: 0.35 }
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.45 }
         )
       }
       if (ctaRef.current) {
         gsap.fromTo(
           ctaRef.current,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out', delay: 0.55 }
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.65 }
         )
       }
     }, overlayRef)
 
-    const onKey = (e: KeyboardEvent) => {
+    const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose()
     }
-    window.addEventListener('keydown', onKey)
+    window.addEventListener('keydown', handleKey)
 
     return () => {
       document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', handleKey)
       ctx.revert()
     }
   }, [handleClose])
@@ -90,7 +90,7 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
         position: 'fixed',
         inset: 0,
         zIndex: 100,
-        backgroundColor: '#07080d',
+        backgroundColor: '#120e0e',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -98,7 +98,7 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
         overflow: 'hidden',
       }}
     >
-      {/* Himalayan personal photo graded in spatial indigo-slate */}
+      {/* Himalayan personal backdrop */}
       <img
         ref={bgRef}
         src="/images/intro-himalayas.jpg"
@@ -110,20 +110,20 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
           height: '100%',
           objectFit: 'cover',
           objectPosition: 'center 35%',
-          filter: 'saturate(0.72) contrast(1.08) brightness(0.42)',
+          filter: 'grayscale(38%) contrast(1.08) brightness(0.46)',
           pointerEvents: 'none',
           userSelect: 'none',
         }}
       />
 
-      {/* Indigo + Cyan Spatial Scrim */}
+      {/* Editorial vignette & dark scrim */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(circle at 75% 25%, rgba(99,102,241,0.28) 0%, transparent 50%), linear-gradient(180deg, rgba(7,8,13,0.82) 0%, rgba(7,8,13,0.34) 45%, rgba(7,8,13,0.95) 100%)',
+            'linear-gradient(180deg, rgba(18,14,14,0.82) 0%, rgba(18,14,14,0.34) 44%, rgba(18,14,14,0.94) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -137,70 +137,88 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '1rem',
+          borderBottom: '1px solid rgba(242,236,228,0.14)',
+          paddingBottom: '1rem',
         }}
       >
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.7rem',
-            padding: '0.45rem 0.9rem',
-            borderRadius: '999px',
-            background: 'rgba(13, 16, 24, 0.72)',
-            border: '1px solid rgba(148, 163, 184, 0.2)',
-            backdropFilter: 'blur(12px)',
-          }}
-        >
-          <span className="font-display" style={{ fontWeight: 800, fontSize: '0.95rem' }}>
-            prem<span style={{ color: 'var(--cyan)' }}>.</span>dev
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <span
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 700,
+              fontSize: '1.15rem',
+              letterSpacing: '0.06em',
+              color: 'var(--text-primary)',
+            }}
+          >
+            PT<span style={{ color: 'var(--accent-crimson)' }}>.</span>
           </span>
           <span
-            className="font-mono-code hidden sm:inline"
-            style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}
+            className="font-mono-label hidden sm:inline"
+            style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}
           >
-            / 3D PORTFOLIO
+            INDEPENDENT DEVELOPER
           </span>
         </div>
 
         <button
           type="button"
           onClick={handleClose}
-          className="btn-glass font-mono-code"
-          style={{ padding: '0.5rem 0.95rem', fontSize: '0.72rem' }}
+          className="font-mono-label"
+          style={{
+            background: 'rgba(23, 19, 19, 0.72)',
+            border: '1px solid rgba(242,236,228,0.24)',
+            color: 'var(--text-primary)',
+            padding: '0.55rem 0.95rem',
+            fontSize: '0.7rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            cursor: 'pointer',
+          }}
         >
           SKIP INTRO <ArrowRight size={13} />
         </button>
       </div>
 
-      {/* Bottom Editorial Title & CTA */}
+      {/* Bottom Editorial Title & Enter CTA */}
       <div
         style={{
           position: 'relative',
           zIndex: 2,
           display: 'flex',
           flexDirection: 'column',
-          gap: '1.25rem',
-          maxWidth: '1220px',
+          gap: '1.35rem',
+          maxWidth: '1200px',
           width: '100%',
           marginInline: 'auto',
         }}
       >
-        <div ref={metaRef} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-          <span className="section-pill">
-            <Sparkles size={12} /> FULL-STACK &amp; AI ENGINEER
+        <div ref={metaRef} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem' }}>
+          <span
+            className="font-mono-label"
+            style={{
+              fontSize: '0.72rem',
+              color: 'var(--accent-ice)',
+              padding: '0.28rem 0.6rem',
+              border: '1px solid rgba(126,168,200,0.35)',
+              background: 'rgba(23,19,19,0.72)',
+            }}
+          >
+            SOFTWARE DEVELOPER
           </span>
-          <span className="font-mono-code" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
-            JAVA · SPRING BOOT · MERN · BLOCKCHAIN
+          <span className="font-mono-label" style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            JAVA FULL-STACK · MERN · AI SYSTEMS
           </span>
         </div>
 
         <h2
           className="font-display"
           style={{
-            fontSize: 'clamp(2.8rem, 9.2vw, 7rem)',
-            fontWeight: 800,
+            fontSize: 'clamp(2.8rem, 9.5vw, 7.2rem)',
+            fontWeight: 700,
             lineHeight: 0.94,
-            letterSpacing: '-0.03em',
+            letterSpacing: '-0.02em',
             margin: 0,
             overflow: 'hidden',
             color: 'var(--text-primary)',
@@ -213,13 +231,7 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
               </span>
             ))}
           </span>
-          <span
-            style={{
-              display: 'inline-block',
-              whiteSpace: 'nowrap',
-              color: 'var(--cyan)',
-            }}
-          >
+          <span style={{ display: 'inline-block', whiteSpace: 'nowrap', color: 'var(--accent-crimson)' }}>
             {lastChars.map((ch, i) => (
               <span key={`l-${i}`} className="intro-char" style={{ display: 'inline-block' }}>
                 {ch}
@@ -229,33 +241,34 @@ export default function IntroOverlay({ onDismiss }: IntroOverlayProps) {
         </h2>
 
         <div
-          ref={ctaRef}
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1.2rem',
-            paddingTop: '1.1rem',
-            borderTop: '1px solid rgba(148,163,184,0.2)',
+            gap: '1.25rem',
+            borderTop: '1px solid rgba(242,236,228,0.16)',
+            paddingTop: '1.25rem',
           }}
         >
-          <button type="button" onClick={handleClose} className="btn-spatial">
-            Enter 3D Experience <ArrowRight size={15} />
+          <button ref={ctaRef} type="button" onClick={handleClose} className="btn-crimson">
+            ENTER PORTFOLIO <ArrowRight size={14} />
           </button>
 
           <div
-            className="font-mono-code"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
-              gap: '1.25rem',
-              fontSize: '0.72rem',
+              gap: '1.5rem',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
+              letterSpacing: '0.14em',
               color: 'var(--text-secondary)',
+              textTransform: 'uppercase',
             }}
           >
-            <span>MUMBAI / NASHIK, IN</span>
-            <span style={{ color: 'var(--cyan)' }}>HIMALAYAS · FIELD SHOT</span>
+            <span>MUMBAI / NASHIK, INDIA</span>
+            <span style={{ color: 'var(--accent-ice)' }}>FIELD NOTE N° 001 — THE HIMALAYAS</span>
           </div>
         </div>
       </div>
