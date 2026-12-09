@@ -1,40 +1,40 @@
+import { Award, GraduationCap } from 'lucide-react'
 import { CERTIFICATIONS, EDUCATION } from '../data/portfolio'
 
 export default function Education() {
   return (
-    <section id="education" className="dossier-section">
-      <div className="dossier-container">
+    <section id="education" className="spatial-section">
+      <div className="spatial-container">
         <div className="reveal-block">
-          <div className="section-eyebrow">06 / PREM THOKE</div>
-          <h2 className="section-heading">EDUCATION &amp; CONTINUING STUDY.</h2>
-          <p className="section-sub">
-            Formal engineering credentials paired with cloud and generative AI certifications.
+          <span className="section-pill">
+            <GraduationCap size={13} /> Education &amp; Credentials
+          </span>
+          <h2 className="section-heading">Academic Foundation &amp; Certifications.</h2>
+          <p className="section-lead">
+            Engineering coursework paired with Oracle Cloud Infrastructure, C-DAC, and IBM credentials.
           </p>
         </div>
 
         <div
           className="reveal-block"
           style={{
-            marginTop: '2.5rem',
+            marginTop: '2.25rem',
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '1.5rem',
             alignItems: 'start',
           }}
         >
-          {/* Left Column: Academic Degrees */}
+          {/* Left: Degrees */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div
-              className="font-mono-label"
-              style={{ fontSize: '0.7rem', color: 'var(--accent-ice)' }}
-            >
-              ACADEMIC BACKGROUND
+            <div className="font-mono-code" style={{ fontSize: '0.72rem', color: 'var(--cyan)' }}>
+              DEGREES
             </div>
 
             {EDUCATION.map((edu) => (
               <article
                 key={edu.degree}
-                className="dossier-card"
+                className="glass-panel"
                 style={{ padding: '1.45rem 1.55rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}
               >
                 <div
@@ -46,27 +46,24 @@ export default function Education() {
                   }}
                 >
                   <span
-                    className="font-mono-label"
-                    style={{ fontSize: '0.7rem', color: 'var(--accent-crimson)', fontWeight: 700 }}
+                    className="font-mono-code"
+                    style={{ fontSize: '0.72rem', color: 'var(--cyan)', fontWeight: 700 }}
                   >
                     {edu.period}
                   </span>
-                  <span
-                    className="font-mono-label"
-                    style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}
-                  >
+                  <span className="font-mono-code" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                     {edu.location}
                   </span>
                 </div>
 
                 <h3
-                  className="font-slab"
+                  className="font-display"
                   style={{ margin: 0, fontSize: '1.16rem', fontWeight: 700, color: 'var(--text-primary)' }}
                 >
                   {edu.degree}
                 </h3>
 
-                <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--accent-ice)' }}>
+                <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--indigo-bright)' }}>
                   {edu.institution}
                 </div>
 
@@ -77,20 +74,20 @@ export default function Education() {
             ))}
           </div>
 
-          {/* Right Column: Certifications */}
+          {/* Right: Certifications */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div
-              className="font-mono-label"
-              style={{ fontSize: '0.7rem', color: 'var(--accent-ice)' }}
+              className="font-mono-code"
+              style={{ fontSize: '0.72rem', color: 'var(--cyan)', display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
             >
-              CERTIFICATIONS &amp; TRAINING
+              <Award size={14} /> CERTIFICATIONS
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               {CERTIFICATIONS.map((cert) => (
                 <article
                   key={cert.index}
-                  className="dossier-card"
+                  className="glass-panel"
                   style={{
                     padding: '1.15rem 1.3rem',
                     display: 'flex',
@@ -101,11 +98,11 @@ export default function Education() {
                 >
                   <div style={{ display: 'flex', gap: '0.9rem', alignItems: 'flex-start' }}>
                     <span
-                      className="font-mono-label"
+                      className="font-mono-code"
                       style={{
-                        fontSize: '0.74rem',
+                        fontSize: '0.75rem',
                         fontWeight: 700,
-                        color: 'var(--accent-crimson)',
+                        color: 'var(--cyan)',
                         paddingTop: '0.15rem',
                       }}
                     >
@@ -113,11 +110,11 @@ export default function Education() {
                     </span>
                     <div>
                       <h3
-                        className="font-slab"
+                        className="font-display"
                         style={{
                           margin: 0,
                           fontSize: '0.98rem',
-                          fontWeight: 600,
+                          fontWeight: 700,
                           lineHeight: 1.4,
                           color: 'var(--text-primary)',
                         }}
@@ -130,7 +127,14 @@ export default function Education() {
                     </div>
                   </div>
 
-                  <span className="tag-chip" style={{ flexShrink: 0, color: 'var(--accent-ice)' }}>
+                  <span
+                    className="tech-pill"
+                    style={{
+                      flexShrink: 0,
+                      color: 'var(--indigo-bright)',
+                      borderColor: 'rgba(129,140,248,0.35)',
+                    }}
+                  >
                     {cert.badge}
                   </span>
                 </article>

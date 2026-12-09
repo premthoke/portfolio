@@ -1,19 +1,31 @@
-import { ArrowUpRight, Download, Mail, Phone } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Check, Copy, Download, Mail, Phone, Send } from 'lucide-react'
 import { CONTACT_INFO, SOCIAL_LINKS } from '../data/portfolio'
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_INFO.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${CONTACT_INFO.email}`
+    }
+  }
+
   return (
-    <section id="contact" className="dossier-section">
-      <div className="dossier-container">
+    <section id="contact" className="spatial-section">
+      <div className="spatial-container">
         <div
-          className="dossier-card reveal-block"
+          className="glass-panel reveal-block"
           style={{
-            padding: 'clamp(1.65rem, 4vw, 3rem)',
+            padding: 'clamp(1.75rem, 4vw, 3.25rem)',
             background:
-              'linear-gradient(135deg, rgba(35,29,29,0.96) 0%, rgba(23,19,19,0.98) 100%)',
+              'radial-gradient(circle at 90% 15%, rgba(99,102,241,0.18), transparent 45%), radial-gradient(circle at 10% 85%, rgba(34,211,238,0.12), transparent 45%), rgba(16,20,32,0.82)',
           }}
         >
-          {/* Header */}
           <div
             style={{
               display: 'flex',
@@ -21,90 +33,102 @@ export default function Contact() {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '0.75rem',
-              borderBottom: '1px solid var(--border-hairline)',
+              borderBottom: '1px solid var(--border-subtle)',
               paddingBottom: '1.15rem',
             }}
           >
-            <div className="section-eyebrow">07 / OPEN CHANNEL</div>
-            <span
-              className="font-mono-label"
-              style={{ fontSize: '0.68rem', color: 'var(--accent-ice)' }}
-            >
-              AVAILABLE FOR INTERNSHIPS &amp; SOFTWARE ROLES
+            <span className="section-pill">
+              <Send size={12} /> Get in Touch
+            </span>
+            <span className="font-mono-code" style={{ fontSize: '0.72rem', color: 'var(--cyan)' }}>
+              OPEN TO INTERNSHIPS &amp; SOFTWARE ROLES
             </span>
           </div>
 
           <div
             style={{
-              marginTop: '1.85rem',
+              marginTop: '2rem',
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
               gap: '2.25rem',
               alignItems: 'start',
             }}
           >
-            {/* Left Direct Contact & Resume */}
+            {/* Left Direct Contact */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <h2
                 className="font-display"
                 style={{
                   margin: 0,
-                  fontSize: 'clamp(2.2rem, 4.5vw, 3.35rem)',
-                  fontWeight: 700,
-                  lineHeight: 1.02,
+                  fontSize: 'clamp(2.1rem, 4.2vw, 3.1rem)',
+                  fontWeight: 800,
+                  lineHeight: 1.04,
                   color: 'var(--text-primary)',
                 }}
               >
-                LET&apos;S CREATE{' '}
-                <span style={{ color: 'var(--accent-crimson)' }}>SOMETHING.</span>
+                Let&apos;s build something{' '}
+                <span className="text-gradient-spatial">remarkable.</span>
               </h2>
 
               <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
-                Looking for a Java Full-Stack or MERN developer, or collaborating on AI &amp; web
-                products? Reach out directly or download my résumé.
+                Looking for a Java Full-Stack or MERN engineer, or collaborating on AI-powered web
+                products? Reach out directly or grab my résumé.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
-                    color: 'var(--text-primary)',
-                    textDecoration: 'none',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.86rem',
-                  }}
-                >
-                  <Mail size={16} color="var(--accent-crimson)" />
-                  {CONTACT_INFO.email}
-                </a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem' }}>
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="font-mono-code"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.55rem',
+                      color: 'var(--text-primary)',
+                      textDecoration: 'none',
+                      fontSize: '0.86rem',
+                    }}
+                  >
+                    <Mail size={16} color="var(--cyan)" />
+                    {CONTACT_INFO.email}
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="tech-pill"
+                    style={{ cursor: 'pointer', color: copied ? '#10b981' : 'var(--cyan)' }}
+                  >
+                    {copied ? <Check size={12} /> : <Copy size={12} />}
+                    <span style={{ marginLeft: '0.35rem' }}>{copied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
 
                 <a
                   href={`tel:${CONTACT_INFO.phone}`}
+                  className="font-mono-code"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.6rem',
+                    gap: '0.55rem',
                     color: 'var(--text-secondary)',
                     textDecoration: 'none',
-                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.84rem',
                   }}
                 >
-                  <Phone size={15} color="var(--accent-ice)" />
+                  <Phone size={15} color="var(--indigo-bright)" />
                   {CONTACT_INFO.phone}
                 </a>
               </div>
 
-              <div style={{ paddingTop: '0.35rem' }}>
+              <div style={{ paddingTop: '0.25rem' }}>
                 <a
                   href={CONTACT_INFO.resumePath}
                   download="Prem_Dipak_Thoke_Resume.pdf"
-                  className="btn-crimson"
+                  className="btn-spatial"
                 >
-                  Download résumé <Download size={14} />
+                  Download Résumé <Download size={15} />
                 </a>
               </div>
             </div>
@@ -112,16 +136,16 @@ export default function Contact() {
             {/* Right Social Grid */}
             <div>
               <div
-                className="font-mono-label"
-                style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: '0.85rem' }}
+                className="font-mono-code"
+                style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.85rem' }}
               >
-                SOCIAL &amp; DEVELOPER PROFILES
+                SOCIAL &amp; DEVELOPER CHANNELS
               </div>
 
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
                   gap: '0.75rem',
                 }}
               >
@@ -131,9 +155,10 @@ export default function Contact() {
                     href={item.href}
                     target={item.kind === 'email' ? undefined : '_blank'}
                     rel={item.kind === 'email' ? undefined : 'noreferrer'}
-                    className="dossier-card"
+                    className="glass-panel"
                     style={{
                       padding: '0.95rem 1.05rem',
+                      borderRadius: '14px',
                       textDecoration: 'none',
                       display: 'flex',
                       alignItems: 'center',
@@ -142,16 +167,14 @@ export default function Contact() {
                     }}
                   >
                     <div style={{ minWidth: 0 }}>
-                      <div
-                        className="font-mono-label"
-                        style={{ fontSize: '0.68rem', color: 'var(--text-primary)', fontWeight: 600 }}
-                      >
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                         {item.label}
                       </div>
                       <div
+                        className="font-mono-code"
                         style={{
                           marginTop: '0.2rem',
-                          fontSize: '0.76rem',
+                          fontSize: '0.72rem',
                           color: 'var(--text-muted)',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -162,7 +185,7 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <ArrowUpRight size={15} color="var(--accent-crimson)" style={{ flexShrink: 0 }} />
+                    <ArrowUpRight size={15} color="var(--cyan)" style={{ flexShrink: 0 }} />
                   </a>
                 ))}
               </div>
